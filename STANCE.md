@@ -51,13 +51,12 @@ today, and each has a limit we state instead of hiding.
 | Remote workspace | `mu agent spawn --mule` runs pi locally on a remote worktree (mu 5.4.0; needs mule 0.7.0 or later) | pi only (mule's pi extension); claude and codex there are on mu's ROADMAP. The local pane runs on tmux or Rex. |
 | ssh `pane` plugin kind | the example plugin runs a pane over plain ssh | An example, not the supported path: one connection per pane, and stop covers only the recorded process group. |
 | Checks on the four | Their own subagents, recorded with `mu task check` and `mu task verdict` | `mu_delegate` children need pi. |
-| Cursor | murmur, mu, muzzle, museum | No permission hook, so a waiting dialog reads as unknown. museum backs up its agent-transcripts JSONL, not the live SQLite chats under `~/.cursor/chats/`. |
+| Cursor | murmur, mu, museum | No native OSC 7501/7577 yet (uses dotfiles' `cursor/osc7501` hook bridge) and no permission-wait hook, so a waiting dialog does not report `blocked`. museum backs up its `agent-transcripts` JSONL, not the live SQLite chats under `~/.cursor/chats/`. |
 | Muse Code | mu, murmur | Its Stop hook cannot hand the model a reason, so it keeps driving by mu's skill rule, not by mu's Stop hook. |
 | opencode | murmur records its attention requests through `murmur notify` | Attention only: no ownership, no `running`/`idle`, no crash detection |
 | Any agent command | mu `--cli <key>` launches `$MU_<KEY>_COMMAND` | Outside the five, mu cannot send to it on tmux, and its state is attention only |
 | Any command | mule runs whatever you give it | TUI jobs need tmux on the remote host and an operator-opened master connection. mule's plugin serves `exec` and the `lease` job kind. |
-| Claude Code, Codex, Muse Code | muzzle rewrites their Bash calls through a `PreToolUse` hook | The harness's own tool timeout still counts the wait; Claude gets `allow` only when a rule matches at the command word |
-| Cursor | muzzle denies a heavy command with the exact `muzzle run` line to run instead | Cursor can't rewrite a command, so the agent reruns it |
+| Claude Code, Codex, Cursor, Muse Code | muzzle rewrites their shell calls in place through a `PreToolUse` / `preToolUse` hook | The harness's own tool timeout still counts the wait; Claude gets `allow` only when a rule matches at the command word |
 | opencode | muzzle: an example opencode plugin | Untested |
 | Containers (distrobox, podman exec) | muzzle admits and queues container gates | Admission only: no memory cap or CPU figures inside the container |
 | macOS | muzzle runs there | Advisory: no memory cap or CPU weight (no systemd scope) |

@@ -1,26 +1,79 @@
 # How the tools fit
 
 The tools share no code and no database. Each works alone, and they meet only
-in environment variables, tmux options, CLI output, and — for mule — mu's
-plugin protocol (`mu-plugin-mule`).
+at thin boundaries: environment variables, terminal protocols (OSC 7501/7577),
+tmux options, CLI JSON output, and — for mule — mu's plugin protocol
+(`mu-plugin-mule`).
 
-## Pick by need
+## The stack, in order
 
-- **Capped SSH or jobs that must survive drops:** [mule](https://github.com/mu-crew/mule).
-- **Local agent, remote codebase:** pi with mule's extension (`pi --mule host:tree`).
-- **Several agents, need to see who waits on you:** add [murmur](https://github.com/mu-crew/murmur) for the cross-machine view, tmux badges, and jump.
-- **Plan work across a crew:** add [mu](https://github.com/mu-crew/mu), the center of the crew. It hands work to agents of all five harnesses, drives pi through a control socket and reads the other four's native OSC 7501 status directly from vtmux or Rex (falling back to murmur 2.x hooks on vanilla tmux). `mu agent spawn --mule` sets up a remote workspace; `--host` runs a remote loop over a session, a lease or another plugin job ([PLACEMENT.md](PLACEMENT.md)).
-- **Builds competing on one machine:** add [muzzle](https://github.com/mu-crew/muzzle).
-- **Sessions worth keeping and searching:** add [museum](https://github.com/mu-crew/museum).
-- **One popup to switch sessions and jump to agents:** add [tsesh](https://github.com/mu-crew/tmux-session-picker).
+Start with what you need and add pieces as your workflow grows:
+
+1. **[mu](https://github.com/mu-crew/mu) — orchestrate a crew.** The center of
+   the stack. Plans work in a task DAG, spawns and tracks agents across all
+   five harnesses (driving pi over a control socket and reading the other
+   four's native OSC 7501 status from vtmux or Rex, falling back to murmur 2.x
+   hooks on vanilla tmux), and places agents locally, in a remote workspace
+   (`--mule`), or in a remote loop (`--host`) — see
+   [PLACEMENT.md](PLACEMENT.md).
+2. **[murmur](https://github.com/mu-crew/murmur) — see who waits on you.**
+   Collects live agent state across tmux/vtmux and Rex panes, local and remote,
+   and gives you `murmur dash`, `murmur sidepanel`, status-bar counts, and
+   cross-machine `murmur jump`.
+3. **[tsesh](https://github.com/mu-crew/tmux-session-picker) — switch sessions
+   and jump to agents.** One fzf popup for tmux and Rex sessions, project
+   directories, and murmur's agent list — works in both vtmux and Rex.
+4. **[dotfiles](https://github.com/mu-crew/dotfiles) — wire them into your
+   terminal.** Binds `tsesh`, `murmur dash`, and `sidepanel` into tmux
+   (`prefix`) and Rex (`cmd+b` leader + `cmd+j`), and renders agent glyphs and
+   host colours in tabs, borders, and the status pill.
+5. **[mule](https://github.com/mu-crew/mule) — remote workspaces and durable
+   remote jobs.** Runs remote commands, file edits, and long-lived jobs over a
+   single user-opened SSH master connection (including `pi --mule host:tree`
+   for a local loop against a remote codebase).
+6. **[muzzle](https://github.com/mu-crew/muzzle) — queue heavy builds and
+   tests.** Per-host admission control so several agents compiling or testing
+   on one machine do not thrash it, while interactive commands you run
+   yourself go first.
+7. **[museum](https://github.com/mu-crew/museum) — archive and search
+   sessions.** Copies pi, Claude Code, Codex, and cursor-agent transcripts from
+   every machine into one searchable store over plain rsync.
 
 ## Composition contracts
 
-- **Crew identity:** mu sets `@mu_agent`, `@mu_workstream`, and `@mu_role` pane options (plus `MU_*` env vars) on every pane it spawns. murmur reads those pane options directly in its `list-panes` pass and marks them as crew.
-- **Agent state (OSC 7501 + 7577):** pi, Claude Code, and Codex emit OSC 7501 natively (Cursor via a thin TTY bridge); vtmux (`>= 3.8-rc3`) and Rex keep per-pane state and resume records. mu reads `#{pane_program_*}` directly via `paneStatus()` (pi also keeps its `MU_CTL_SOCK` control socket for exact turn counts, abort, and steering), and murmur 3.0 reads local panes in a single pass with no pi extension and no harness hooks.
-- **Rex bridge (`murmur rex-feed`):** murmur reads Rex panes directly (one `rex do` per collect; local and remote via `peer --rex-host`), but Rex.app only shows chrome for programs that report to Rex itself. `murmur rex-feed` forwards murmur's view back into Rex tabs as OSC 7501 records. You need it for local tmux-in-Rex tabs and remote vtmux peers (tmux keeps the record, so Rex.app sees nothing), for `mu` attention filtering (only human agents and `blocked`/`error`/`crashed` crew workers, not every `done` worker), and for the `crashed` rollup. `--exclude-rex` bridges only tmux panes in hybrid setups. A pure-Rex fleet connected in Rex.app does not need it.
-- **Remote jobs & workspaces:** mule runs each job as `mule-<id>`, so remote jobs appear in murmur too. mule's pi extension keeps pi's loop local while its workspace tools run on the host over mule's single master connection (`mu agent spawn --mule` starts it for you).
-- **Placement:** an agent's loop, workspace, and shell each run locally or on a host; mu's DB always stays local. Every hop to a host goes through your link (a stored template or a registered plugin such as `mu-plugin-mule`), never mu's own SSH.
-- **Session archive:** museum copies each machine's pi, Claude Code, Codex, and cursor-agent session files into one store over plain rsync, started by a pi extension, a tmux status line, or a timer.
-- **Admission:** muzzle needs nothing from mu, but respects what mu sets. A build you start in your own shell goes ahead of builds queued by mu's workers, and `muzzle status` shows which agent holds each slot.
-- **UI & switching:** [dotfiles](https://github.com/mu-crew/dotfiles) reads vtmux's native `#{window_program_state}` and `#{pane_program_state}` directly (zero forks, native focus clearing); murmur 3.0 publishes only global `@murmur_count_*` for the multi-machine pill. tsesh reads `#{session_program_state}` natively for local sessions and `murmur status --json --cached` + `murmur jump` for multi-machine agents.
+- **Crew identity:** mu sets `@mu_agent`, `@mu_workstream`, and `@mu_role`
+  pane options (plus `MU_*` env vars) on every pane it spawns. murmur reads
+  those pane options in its `list-panes` pass and marks them as crew.
+- **Agent state (OSC 7501 + 7577):** pi, Claude Code, and Codex emit OSC 7501
+  natively (Cursor via a thin TTY bridge); vtmux (`>= 3.8-rc3`) and Rex keep
+  per-pane state and resume records. mu reads `#{pane_program_*}` directly via
+  `paneStatus()` (pi also keeps `MU_CTL_SOCK` for exact turn counts, abort,
+  and steering), and murmur 3 reads local panes in a single pass with no pi
+  extension and no harness hooks.
+- **UI & switching:** [dotfiles](https://github.com/mu-crew/dotfiles) reads
+  vtmux's native `#{window_program_state}` and `#{pane_program_state}`
+  directly (zero forks, native focus clearing); murmur 3 publishes only global
+  `@murmur_count_*` for the multi-machine pill. tsesh reads
+  `#{session_program_state}` natively for tmux sessions, `rex ls --json` for
+  local Rex sessions (when a Rex.app client is connected), and
+  `murmur status --json --cached` + `murmur jump` for multi-machine agents.
+- **Rex bridge (`murmur rex-feed`):** murmur reads Rex panes directly (one
+  `rex do` per collect; local and remote via `peer --rex-host`), but Rex.app
+  only shows chrome for programs that report to Rex itself. `murmur rex-feed`
+  forwards murmur's view back into Rex tabs as OSC 7501 records — needed for
+  tmux-in-Rex tabs, remote vtmux peers, `mu` attention filtering, and the
+  `crashed` rollup (`--exclude-rex` bridges only tmux panes in hybrid setups;
+  a pure-Rex fleet connected in Rex.app does not need it).
+- **Remote jobs & workspaces:** mule names each job `mule-<id>`, so remote
+  jobs appear in murmur too. mule's pi extension keeps pi's loop local while
+  its workspace tools run on the host over mule's single master connection
+  (`mu agent spawn --mule` wires it up).
+- **Placement:** an agent's loop, workspace, and shell each run locally or on
+  a host; `mu.db` and your pane stay local. Every hop to a host goes through
+  your link (a stored template or a registered plugin such as
+  `mu-plugin-mule`), never mu's own SSH.
+- **Admission:** muzzle needs nothing from mu, but respects what mu sets. A
+  build you start in your own shell jumps ahead of builds queued by mu's
+  workers, and `muzzle status` shows which agent holds each slot.
+- **Session archive:** museum syncs session files over plain rsync, triggered
+  by a pi extension, a tmux status line, or a timer.

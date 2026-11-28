@@ -1,118 +1,115 @@
 # Placement
 
-Where each part of an agent runs, and which tool covers it. Each tool's docs
-cover only its own part; mu's [placement guide](https://github.com/mu-crew/mu/blob/main/docs/guide/placement.md)
-has the verbs, flags and refusals in full. [STANCE.md](STANCE.md) lists the
-limits; [ZEN.md](ZEN.md) the rules.
+Where an agent runs, and how to pick. Each tool's docs cover its own flags;
+mu's [placement guide](https://github.com/mu-crew/mu/blob/main/docs/guide/placement.md)
+has the full CLI reference. [STANCE.md](STANCE.md) lists the limits;
+[ZEN.md](ZEN.md) the rules.
 
-## Four places
+## Three ways to run an agent
 
-An agent has four places:
+Every agent has a **loop** (the harness process, its model calls and
+credentials), a **workspace** (the files it edits), and a **shell** (where
+`bash`, `git`, and builds run). Your **pane** and `mu.db` always stay on this
+machine; placement is just which of those three parts run on a remote host.
 
-- **loop**: the harness process (pi, claude, codex, cursor-agent or muse),
-  with its model calls, credentials and control socket;
-- **workspace**: the worktree it edits;
-- **shell**: where bash, git and make run;
-- **DB**: the `mu.db` that holds its row, tasks and recovery.
+| Placement | What runs here | What runs on the host | Command |
+| --- | --- | --- | --- |
+| **Local** | loop, workspace, shell | — | `mu agent spawn` |
+| **Remote workspace** | loop (your UI, extensions, credentials) | workspace, shell | `mu agent spawn --mule <host>` (or `pi --mule host:tree`) |
+| **Remote loop** | pane + `mu.db` only | loop, workspace, shell | `mu agent spawn --host <host>` |
 
-**The DB is always here, and so is your pane.** Every placement opens its
-pane on your multiplexer, on this machine; a remote loop puts ssh, a carrier
-or a plugin view in it. A pane is where an agent is reached; mu's row is who
-it is. Placement is per agent: one crew can mix placements, as long as every
-pane lives on one multiplexer.
+Placement is per agent: one crew can mix local, remote-workspace, and
+remote-loop agents, as long as all of its panes live on one multiplexer
+(all tmux or all Rex).
 
-## Three axes
+A **remote command** (`mu host exec <host> -- cmd`) is not a placement — it
+runs one command on the host with no agent and no pane.
 
-| Axis | Values | Meaning |
-| --- | --- | --- |
-| **placement**: which places are remote | local · remote workspace · remote loop | your choice |
-| **transport**: how a remote loop is reached | session · lease · plugin job | support differs |
-| **host**: where the machine comes from | your host · provisioned host | who makes and releases it |
+## Which one to pick
 
-- **local**: loop, workspace and shell here (`mu agent spawn`).
-- **remote workspace**: loop here; workspace and shell there
-  (`mu agent spawn --mule <host>`, or `pi --mule host:tree`).
-- **remote loop**: the loop there too, and so the workspace and shell
-  (`mu agent spawn --host <host>`): over a **session** template, a **lease**
-  (a lease template or mule's plugin lease), or another **plugin job**.
+- **Default:** stay **local** unless the code, hardware, or sleep survival
+  forces you onto another machine.
+- **Code or hardware is remote, but you want your local harness, extensions,
+  and credentials:** use **remote workspace** (`--mule <host>`).
+- **The agent must keep working when your laptop sleeps or SSH drops:** use
+  **remote loop** (`--host <host>`) over a **lease** or a surviving **plugin
+  job**.
+- **The host runs the harness and dropping on disconnect is fine:** use
+  **remote loop** over a **session** (plain interactive SSH).
+- **You need a machine created on demand:** use **remote loop** on a
+  **provisioned host** (via a provider plugin).
+- **Just one build or test on a host, no agent:** use `mu host exec`.
 
-Transport and host are independent. mule's lease is a plugin job on your
-host, the ssh example plugin's job runs on a host you already have, and a
-provider plugin's job runs on a provisioned host.
+## Remote loop transports
 
-`--mule <host>` means remote workspace; `--host <host>` means remote loop,
-even through mule's lease.
+Only **remote loop** has a choice of transport (how your pane connects to the
+remote loop) and host origin (your own host vs a provider-provisioned host):
 
-A **remote command** is not a placement, since no agent runs: `mu host exec
-<host> -- cmd` runs one command there, through the host's link.
+- **Session:** a stored SSH template attached to its tty. Simple, works in
+  tmux and Rex, but dies if the link drops.
+- **Lease:** a lease template or mule's plugin lease (`--host <host>`, even
+  when backed by mule). Outlives laptop sleep and dropped links; pi only
+  (a lease carrier forwards no stdin).
+- **Plugin job:** any other registered plugin — either on a host you already
+  own (e.g. the SSH example plugin) or on a host the plugin provisions and
+  releases.
 
-## Pick by need
+`--mule <host>` always means **remote workspace**; `--host <host>` always
+means **remote loop**, even when mule provides the lease.
 
-- Stay **local** unless something forces you off.
-- The code, data or hardware is over there, and you want your session, UI and
-  extensions here: **remote workspace**.
-- The agent must keep working when your laptop sleeps or the link drops, and
-  the host runs the harness: **remote loop** over a lease, or a plugin job
-  whose job outlives the drop.
-- The host runs the harness and the link is stable, and losing the run on a
-  drop is acceptable: **remote loop** over a session. A session is attached
-  to its ssh tty.
-- No suitable machine: **remote loop** on a **provisioned host**.
-- Just a build or test there, no agent: **remote command**.
-
-## What each supports
-
-Support depends on placement and transport.
+## Support matrix
 
 | Placement | Transport | Harnesses | Multiplexer (your pane) |
 | --- | --- | --- | --- |
-| local | none | all five | tmux, Rex |
+| local | — | all five (pi, claude, codex, cursor-agent, muse) | tmux, Rex |
 | remote workspace | mule | pi only (today) | tmux, Rex |
 | remote loop | session | pi; the other four on tmux via remote hook events, on Rex polled (no hook receipt or hook-based close) | tmux, Rex |
-| remote loop | lease (a lease template or mule's plugin lease) | pi only: a lease carrier forwards no stdin | tmux |
-| remote loop | other plugin job (on your host or a provisioned one) | what the plugin and host offer | tmux; Rex refused |
-| remote command | the host's link | none: no agent | any (no pane) |
+| remote loop | lease (lease template or mule plugin lease) | pi only (no stdin forwarding) | tmux |
+| remote loop | other plugin job (your host or provisioned) | what the plugin and host offer | tmux (Rex refused) |
+| remote command | host's link | none (no agent) | any (no pane) |
 
-On an sshd with `MaxSessions 1`, mu's SSH session starter opens its own
-connection per pane, so it needs no lease; a template that shares one master
-needs a free session on it. mule runs every op over the one master you opened.
+On an `sshd` with `MaxSessions 1`, mu's SSH session starter opens its own
+connection per pane so it needs no lease; a template sharing one master needs
+a free session on it. mule runs every operation over the single master
+connection you opened.
 
 ## Which tool provides what
 
-| Tool | Provides |
+| Tool | Role |
 | --- | --- |
-| mu | every placement: spawns, tracks and recovers agents; `mu host exec` for a remote command; session templates, and plugins for plugin jobs and provisioned hosts |
-| mule | the remote workspace (its pi extension), the lease (its plugin's `lease` job kind), and a link over the one SSH master per host that you open |
-| murmur | who waits on you, for agents in tmux panes in any placement; it reads tmux/vtmux and Rex panes, local and remote |
-| muzzle | queues several agents' heavy commands on one machine; runs on that machine |
+| **mu** | Spawns, tracks, and recovers agents in every placement; `mu host exec`; session templates and plugin jobs |
+| **murmur** | Cross-machine view of who waits on you in tmux/vtmux and Rex panes, in any placement |
+| **mule** | Remote workspace (pi extension), plugin lease (`lease` job kind), and multiplexing over one user-opened SSH master |
+| **muzzle** | Queues competing heavy commands across agents on one machine; runs on that machine |
 
 ## Limits
 
-- The remote workspace is pi only. claude and codex there are on mu's
+- **Remote workspace is pi only.** Claude Code and Codex support are on mu's
   [roadmap](https://github.com/mu-crew/mu/blob/main/docs/ROADMAP.md), not
   shipped.
-- mule needs tmux on the job host for every job, exec included, and opens no
-  SSH master itself: a human opens it, and mule exits 3 when one is missing.
-- A dropped master is not a lost host. Sends fail, nothing is resent, and the
-  agent's row and tree stay; reopen the master and retry.
-- A remote fact carries its age. One that cannot be read is `unknown`, never
-  gone.
-- mu opens no SSH. Every hop to a host goes through the user's link: a stored
-  template or a registered plugin.
+- **mule requires tmux on the host** for every job (including `exec`) and
+  never opens an SSH master itself — you open the master, and mule exits `3`
+  when it is missing.
+- **A dropped master is not a lost host.** Sends fail without resending; the
+  agent's row and worktree stay intact. Reopen the master and retry.
+- **Stale remote state is `unknown`, never gone.** Remote facts carry their
+  age and are never silently dropped on read failure.
+- **mu never opens SSH itself.** Every hop goes through a stored template or
+  a registered plugin.
 
 ## What we do not build
 
 - **A remote agent runtime.** mule moves commands and files over one
-  connection; the agent loop runs wherever its harness runs it. So no
-  remote codemode: it would need a JS runtime on the host, which needs only
-  tmux today, and its tool semantics would have to match pi's. Reopen only on
-  measured chain latency, hit twice.
-- **A mule daemon.** One process that holds the only session for every caller
-  outlives them and needs lifecycle, discovery and auth: the machinery a
-  transport already gives. `mule serve` coalesces a burst into about one
-  round trip per caller. Reopen only if several remote-workspace agents on one
-  capped host hit ticket waits twice.
-- **A second admission counter.** mule admits ops on its own master; mu
-  takes no slot for them.
-- **A mixed-multiplexer crew.** Placement can mix within one crew; managed
-  pane backends cannot.
+  connection; the loop runs wherever its harness runs. No remote codemode —
+  that would require a JS runtime on every host (which needs only tmux today)
+  and matching pi's tool semantics. Reopen only on measured chain latency, hit
+  twice.
+- **A mule daemon.** A persistent process holding the single session needs its
+  own lifecycle, discovery, and auth — machinery the SSH transport already
+  provides. `mule serve` coalesces bursts to about one round trip per caller.
+  Reopen only if several remote-workspace agents on one capped host hit ticket
+  waits twice.
+- **A second admission counter.** mule admits ops on its own master; mu takes
+  no slot for them.
+- **A mixed-multiplexer crew.** Placements can mix within one crew; managed
+  pane backends (tmux vs Rex) cannot.
