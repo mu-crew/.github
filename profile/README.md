@@ -15,11 +15,11 @@ Each tool works alone; pick what you need.
 | Tool | What it does |
 | --- | --- |
 | [**mu**](https://github.com/mu-crew/mu) | Plans work across a crew: task DAG, per-agent workspaces, audit log |
-| [**murmur**](https://github.com/mu-crew/murmur) | Shows which agent, on which host and in tmux or Rex, is waiting on you; `murmur jump`, tsesh or Rex's `cmd+j` takes you there |
+| [**murmur**](https://github.com/mu-crew/murmur) | Shows which agent, on which host and in tmux or Rex, is waiting on you; `murmur jump`, muster or Rex's `cmd+j` takes you there |
 | [**mule**](https://github.com/mu-crew/mule) | Runs remote builds, file edits, and your agent's tools over one SSH connection it never holds |
 | [**muzzle**](https://github.com/mu-crew/muzzle) | Queues heavy commands from all your agents on each machine, sized from what they actually used |
 | [**museum**](https://github.com/mu-crew/museum) | Backs up your agents' sessions from every machine to one store your agents can search |
-| [**tsesh**](https://github.com/mu-crew/tmux-session-picker) | One popup picker for tmux sessions and the agents in them, on every host |
+| [**muster**](https://github.com/mu-crew/tmux-session-picker) | One popup picker for tmux sessions and the agents in them, on every host |
 | [**dotfiles**](https://github.com/mu-crew/dotfiles) | Wires them into tmux and Rex: agent state in tabs and borders, status pill, keys, the Rex agent switcher |
 
 ## Where agents run
@@ -32,8 +32,8 @@ See **[PLACEMENT.md](https://github.com/mu-crew/.github/blob/main/PLACEMENT.md)*
 
 Agents report their state and how to resume them with two open terminal protocols, **OSC 7501** (program status) and **OSC 7577** (program resume), which pi, Claude Code and Codex emit natively. Both terminals below keep those records per pane, so mu and murmur read agent state straight from the terminal: no per-harness hooks, inboxes or state extensions.
 
-- **[vtmux](https://github.com/martintrojer/vtmux)** (`>= 3.8-rc3`, a drop-in `tmux`): set `set -s vtmux-program-status on` and `set -s vtmux-program-resume on`. Runs anywhere tmux does, including Linux servers and over ssh. Every placement works, including remote loops over a lease or a plugin job, and tsesh's picker. The default for remote and server work.
-- **[Rex](https://www.superlogical.com/rex)** (a terminal with its own multiplexer: Rex.app, and Rex servers on macOS and Linux): mu spawns crews into Rex sessions; murmur reads every Rex pane in one call and jumps, prompts, stops and glances local and remote ones (`murmur peer set <peer> --rex-host <label>`); dotfiles' `cmd+j` switcher jumps to any agent, Rex or tmux, on any host; Rex restores agent sessions through OSC 7577. Limits: Rex is a preview release; lease and plugin job views are tmux-only; tsesh is tmux-only; `murmur rex-feed` bridges tmux-hosted agents into Rex.app's tabs.
+- **[vtmux](https://github.com/martintrojer/vtmux)** (`>= 3.8-rc3`, a drop-in `tmux`): set `set -s vtmux-program-status on` and `set -s vtmux-program-resume on`. Runs anywhere tmux does, including Linux servers and over ssh. Every placement works, including remote loops over a lease or a plugin job, and muster's picker. The default for remote and server work.
+- **[Rex](https://www.superlogical.com/rex)** (a terminal with its own multiplexer: Rex.app, and Rex servers on macOS and Linux): mu spawns crews into Rex sessions; murmur reads every Rex pane in one call and jumps, prompts, stops and glances local and remote ones (`murmur peer set <peer> --rex-host <label>`); dotfiles' `cmd+j` switcher jumps to any agent, Rex or tmux, on any host; Rex restores agent sessions through OSC 7577. Limits: Rex is a preview release; lease and plugin job views are tmux-only; muster is tmux-only; `murmur rex-feed` bridges tmux-hosted agents into Rex.app's tabs.
 
 On **vanilla tmux 3.8**, which drops both protocols, mu's pi workers, mule, muzzle and museum still work, without glyphs or murmur's local agent state; stay on `@mu-crew/murmur@2` (`release/2.x`) if you need local agent state on stock tmux.
 
@@ -43,7 +43,7 @@ On **vanilla tmux 3.8**, which drops both protocols, mu's pi workers, mule, muzz
 npm i -g @mu-crew/mu @mu-crew/murmur @mu-crew/mule @mu-crew/muzzle @mu-crew/museum
 ```
 
-Full `init` commands, `pi install` extensions, `vtmux` options, TPM config for `tsesh`, and updates: **[INSTALL.md](https://github.com/mu-crew/.github/blob/main/INSTALL.md)**.
+Full `init` commands, `pi install` extensions, `vtmux` options, TPM config for `muster`, and updates: **[INSTALL.md](https://github.com/mu-crew/.github/blob/main/INSTALL.md)**.
 
 ## Docs
 

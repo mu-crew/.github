@@ -20,11 +20,11 @@ Start with what you need and add pieces as your workflow grows:
    Collects live agent state across tmux/vtmux and Rex panes, local and remote,
    and gives you `murmur dash`, `murmur sidepanel`, status-bar counts, and
    cross-machine `murmur jump`.
-3. **[tsesh](https://github.com/mu-crew/tmux-session-picker) — switch sessions
+3. **[muster](https://github.com/mu-crew/tmux-session-picker) — switch sessions
    and jump to agents.** One fzf popup for tmux and Rex sessions, project
    directories, and murmur's agent list — works in both vtmux and Rex.
 4. **[dotfiles](https://github.com/mu-crew/dotfiles) — wire them into your
-   terminal.** Binds `tsesh`, `murmur dash`, and `sidepanel` into tmux
+   terminal.** Binds `muster`, `murmur dash`, and `sidepanel` into tmux
    (`prefix`) and Rex (`cmd+b` leader + `cmd+j`), and renders agent glyphs and
    host colours in tabs, borders, and the status pill.
 5. **[mule](https://github.com/mu-crew/mule) — remote workspaces and durable
@@ -53,7 +53,7 @@ Start with what you need and add pieces as your workflow grows:
 - **UI & switching:** [dotfiles](https://github.com/mu-crew/dotfiles) reads
   vtmux's native `#{window_program_state}` and `#{pane_program_state}`
   directly (zero forks, native focus clearing); murmur 3 publishes only global
-  `@murmur_count_*` for the multi-machine pill. tsesh reads
+  `@murmur_count_*` for the multi-machine pill. muster reads
   `#{session_program_state}` natively for tmux sessions, `rex ls --json` for
   local Rex sessions (when a Rex.app client is connected), and
   `murmur status --json --cached` + `murmur jump` for multi-machine agents.

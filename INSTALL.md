@@ -11,7 +11,7 @@ set -s vtmux-program-resume on
 %endif
 ```
 
-**Why vtmux:** pi, Claude Code, and Codex report their own state over OSC 7501 natively, and vtmux exposes it directly in `#{*_program_state}` formats with in-process focus clearing — so `murmur` 3.0, `mu`, `tsesh`, and `dotfiles` need zero harness state hooks, zero murmur pi extension, and zero focus-clear shell-outs. Staying on vanilla tmux 3.8? Install `@mu-crew/murmur@2` (branch `release/2.x`) instead of murmur 3.0.
+**Why vtmux:** pi, Claude Code, and Codex report their own state over OSC 7501 natively, and vtmux exposes it directly in `#{*_program_state}` formats with in-process focus clearing — so `murmur` 3.0, `mu`, `muster`, and `dotfiles` need zero harness state hooks, zero murmur pi extension, and zero focus-clear shell-outs. Staying on vanilla tmux 3.8? Install `@mu-crew/murmur@2` (branch `release/2.x`) instead of murmur 3.0.
 
 ## CLI tools
 
@@ -52,7 +52,7 @@ pi install npm:@mu-crew/muzzle   # queues heavy shell calls and skill
 pi install npm:@mu-crew/museum   # session backup and search skill
 ```
 
-## tsesh (tmux plugin)
+## muster (tmux plugin)
 
 With [TPM](https://github.com/tmux-plugins/tpm), add to `~/.tmux.conf`:
 
