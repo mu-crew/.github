@@ -57,13 +57,15 @@ pi install npm:@mu-crew/museum   # session backup and search skill
 
 `npm i -g @mu-crew/muster` (above) puts `muster` on your PATH, which is all Rex needs: its keys call it. It is one Python 3.11+ script and needs [fzf](https://github.com/junegunn/fzf); zoxide, fd and eza are used when present.
 
-In tmux or vtmux, add the plugin with [TPM](https://github.com/tmux-plugins/tpm) to bind `prefix` + `s` / `a` / `g` / `T`, in `~/.tmux.conf`:
+In tmux or vtmux, bind `prefix` + `s` / `a` / `g` / `T` with one line in `~/.tmux.conf`; it binds from the npm install, so `npm update` is the only update step:
 
 ```tmux
-set -g @plugin 'mu-crew/muster'
+run-shell "muster bind"
 ```
 
-Coming from tsesh (muster's earlier name)? Change the plugin line, run `npm i -g @mu-crew/muster`, and see the [upgrade note](https://github.com/mu-crew/muster#upgrading-from-tsesh); your old config is still read.
+The [dotfiles](https://github.com/mu-crew/dotfiles) `mu-crew.conf` runs `muster bind` for you. A TPM plugin (`set -g @plugin 'mu-crew/muster'`) also exists, but it binds from its own checkout, so you would have two copies of muster.
+
+Coming from tsesh (muster's earlier name)? Replace the plugin line with the one above, run `npm i -g @mu-crew/muster`, and see the [upgrade note](https://github.com/mu-crew/muster#upgrading-from-tsesh); your old config is still read.
 
 ## Updating
 
