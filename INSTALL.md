@@ -11,7 +11,7 @@ set -s vtmux-program-resume on
 %endif
 ```
 
-**Why vtmux:** pi, Claude Code, and Codex report their own state over OSC 7501 natively, and vtmux exposes it directly in `#{*_program_state}` formats with in-process focus clearing — so `murmur` 3.0, `mu`, `muster`, and `dotfiles` need zero harness state hooks, zero murmur pi extension, and zero focus-clear shell-outs. Staying on vanilla tmux 3.8? Install `@mu-crew/murmur@2` (branch `release/2.x`) instead of murmur 3.0.
+**Why vtmux:** pi, Claude Code, and Codex report their own state over OSC 7501 natively, and vtmux exposes it directly in `#{*_program_state}` formats with in-process focus clearing — so `murmur` 3.x, `mu`, `muster`, and `dotfiles` need zero harness state hooks, zero murmur pi extension, and zero focus-clear shell-outs. Staying on vanilla tmux 3.8? Install `@mu-crew/murmur@2` (branch `release/2.x`) instead of murmur 3.x.
 
 ## CLI tools
 
@@ -21,6 +21,7 @@ Install the CLI tools you want (each works alone):
 npm i -g \
   @mu-crew/mu \
   @mu-crew/murmur \
+  @mu-crew/muster \
   @mu-crew/mule \
   @mu-crew/muzzle \
   @mu-crew/museum
@@ -52,18 +53,22 @@ pi install npm:@mu-crew/muzzle   # queues heavy shell calls and skill
 pi install npm:@mu-crew/museum   # session backup and search skill
 ```
 
-## muster (tmux plugin)
+## muster (session and agent picker)
 
-With [TPM](https://github.com/tmux-plugins/tpm), add to `~/.tmux.conf`:
+`npm i -g @mu-crew/muster` (above) puts `muster` on your PATH, which is all Rex needs: its keys call it. It is one Python 3.11+ script and needs [fzf](https://github.com/junegunn/fzf); zoxide, fd and eza are used when present.
+
+In tmux or vtmux, add the plugin with [TPM](https://github.com/tmux-plugins/tpm) to bind `prefix` + `s` / `a` / `g` / `T`, in `~/.tmux.conf`:
 
 ```tmux
-set -g @plugin 'mu-crew/tmux-session-picker'
+set -g @plugin 'mu-crew/muster'
 ```
+
+Coming from tsesh (muster's earlier name)? Change the plugin line, run `npm i -g @mu-crew/muster`, and see the [upgrade note](https://github.com/mu-crew/muster#upgrading-from-tsesh); your old config is still read.
 
 ## Updating
 
 ```sh
-npm update -g @mu-crew/mu @mu-crew/murmur @mu-crew/mule @mu-crew/muzzle @mu-crew/museum
+npm update -g @mu-crew/mu @mu-crew/murmur @mu-crew/muster @mu-crew/mule @mu-crew/muzzle @mu-crew/museum
 # rerun the inits you use, then:
 pi update --extensions
 ```

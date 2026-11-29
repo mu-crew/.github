@@ -20,7 +20,7 @@ Start with what you need and add pieces as your workflow grows:
    Collects live agent state across tmux/vtmux and Rex panes, local and remote,
    and gives you `murmur dash`, `murmur sidepanel`, status-bar counts, and
    cross-machine `murmur jump`.
-3. **[muster](https://github.com/mu-crew/tmux-session-picker) — switch sessions
+3. **[muster](https://github.com/mu-crew/muster) — switch sessions
    and jump to agents.** One fzf popup for tmux and Rex sessions, project
    directories, and murmur's agent list — works in both vtmux and Rex.
 4. **[dotfiles](https://github.com/mu-crew/dotfiles) — wire them into your
@@ -76,4 +76,4 @@ Start with what you need and add pieces as your workflow grows:
   build you start in your own shell jumps ahead of builds queued by mu's
   workers, and `muzzle status` shows which agent holds each slot.
 - **Session archive:** museum syncs session files over plain rsync, triggered
-  by a pi extension, a tmux status line, or a timer.
+  by `museum tick`, which a timer or a tmux status line runs.
