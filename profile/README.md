@@ -10,12 +10,13 @@ Run a crew of coding agents in <a href="https://github.com/martintrojer/vtmux">v
 
 ## The tools
 
-Each tool works alone; pick what you need.
+Pick what you need. Mural is an optional browser UI on top of mu and murmur.
 
 | Tool | What it does |
 | --- | --- |
 | [**mu**](https://github.com/mu-crew/mu) | Plans work across a crew: task DAG, per-agent workspaces, audit log |
 | [**murmur**](https://github.com/mu-crew/murmur) | Shows which agent, on which host and in tmux or Rex, is waiting on you; `murmur jump`, muster or Rex's `cmd+j` takes you there |
+| **Mural** (preview) | A localhost view of tasks, agent threads, and diffs. Follow a Goal, fork a pi thread, or split work and record which results to keep. Runs from a source checkout. |
 | [**mule**](https://github.com/mu-crew/mule) | Durable remote SSH jobs that survive closing your laptop — plus remote file edits and your agent's tools over one SSH connection it never holds |
 | [**muzzle**](https://github.com/mu-crew/muzzle) | Queues heavy commands from all your agents on each machine, sized from what they actually used |
 | [**museum**](https://github.com/mu-crew/museum) | Backs up your agents' sessions from every machine to one store your agents can search |
@@ -50,7 +51,7 @@ Full `init` commands, `pi install` extensions, `vtmux` options, muster's tmux ke
 | Doc | Covers |
 | --- | --- |
 | [**PLACEMENT.md**](https://github.com/mu-crew/.github/blob/main/PLACEMENT.md) | The four places, the three axes, support matrix, and limits |
-| [**ARCHITECTURE.md**](https://github.com/mu-crew/.github/blob/main/ARCHITECTURE.md) | Adoption by need and how the tools compose without shared code or DB |
+| [**ARCHITECTURE.md**](https://github.com/mu-crew/.github/blob/main/ARCHITECTURE.md) | Which tools to adopt and how they read state and act on it |
 | [**STANCE.md**](https://github.com/mu-crew/.github/blob/main/STANCE.md) | What we promise, harness/multiplexer limits, and what we do not build |
 | [**ZEN.md**](https://github.com/mu-crew/.github/blob/main/ZEN.md) | Design rules |
 
