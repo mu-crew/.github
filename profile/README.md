@@ -16,7 +16,7 @@ Pick what you need. Mural is an optional browser UI on top of mu and murmur.
 | --- | --- |
 | [**mu**](https://github.com/mu-crew/mu) | Plans work across a crew: task DAG, per-agent workspaces, audit log |
 | [**murmur**](https://github.com/mu-crew/murmur) | Shows which agent, on which host and in tmux or Rex, is waiting on you; `murmur jump`, muster or Rex's `cmd+j` takes you there |
-| **Mural** (preview) | A localhost view of tasks, agent threads, and diffs. Follow a Goal, fork a pi thread, or split work and record which results to keep. Runs from a source checkout. |
+| [**Mural**](https://github.com/mu-crew/mural) (preview) | A localhost view of tasks, agent threads, and diffs. Follow a Goal, fork a pi thread, or split work and record which results to keep. Runs from a source checkout. |
 | [**mule**](https://github.com/mu-crew/mule) | Durable remote SSH jobs that survive closing your laptop — plus remote file edits and your agent's tools over one SSH connection it never holds |
 | [**muzzle**](https://github.com/mu-crew/muzzle) | Queues heavy commands from all your agents on each machine, sized from what they actually used |
 | [**museum**](https://github.com/mu-crew/museum) | Backs up your agents' sessions from every machine to one store your agents can search |
@@ -54,6 +54,7 @@ Full `init` commands, `pi install` extensions, `vtmux` options, muster's tmux ke
 | [**ARCHITECTURE.md**](https://github.com/mu-crew/.github/blob/main/ARCHITECTURE.md) | Which tools to adopt and how they read state and act on it |
 | [**STANCE.md**](https://github.com/mu-crew/.github/blob/main/STANCE.md) | What we promise, harness/multiplexer limits, and what we do not build |
 | [**ZEN.md**](https://github.com/mu-crew/.github/blob/main/ZEN.md) | Design rules |
+| [**Mural Goal workflow**](https://github.com/mu-crew/mural/blob/main/docs/goal-workflow.md) | When to fork a thread, run a wave, assign subtasks, or record a decision |
 
 ## Built by agents, for agents
 
