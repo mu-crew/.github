@@ -67,21 +67,19 @@ The [dotfiles](https://github.com/mu-crew/dotfiles) `mu-crew.conf` runs `muster 
 
 Coming from tsesh (muster's earlier name)? Replace the plugin line with the one above, run `npm i -g @mu-crew/muster`, and see the [upgrade note](https://github.com/mu-crew/muster#upgrading-from-tsesh); your old config is still read.
 
-## Mural preview
+## mural
 
-Mural is not in the global npm install above. If you have a source checkout,
-put it beside built `mu` and `murmur` checkouts. With Node 22.14–26, `mu` 7.0+
-and `murmur` 3.2+ on `PATH`, run these from the Mural checkout in a normal
-terminal:
+With Node 22.14–26 and the latest `mu` and `murmur` CLIs from above on
+`PATH`, install [mural](https://github.com/mu-crew/mural) from the release
+tarball, then start it in a normal terminal:
 
 ```sh
-npm ci
-npm run build
-node dist/cli.js
+npm install -g https://github.com/mu-crew/mural/releases/download/v0.5.1/mu-crew-mural-0.5.1.tgz
+mural
 ```
 
-Open [127.0.0.1:4317](http://127.0.0.1:4317). See Mural's README and
-`docs/goal-workflow.md` in the checkout.
+Open [127.0.0.1:4317](http://127.0.0.1:4317). See the [usage guide](https://github.com/mu-crew/mural/blob/main/docs/usage.md)
+and [Goal workflow](https://github.com/mu-crew/mural/blob/main/docs/goal-workflow.md).
 
 ## Updating
 

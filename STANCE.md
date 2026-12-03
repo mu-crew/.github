@@ -2,7 +2,8 @@
 
 mu-crew is a set of tools for running and reviewing coding-agent work.
 [ARCHITECTURE.md](ARCHITECTURE.md) lists the tools, including the optional
-Mural browser UI. This page says what they run on and what the org promises. [ZEN.md](ZEN.md) has the design rules, and
+mural browser UI. This page says what they run on and what the org promises.
+[ZEN.md](ZEN.md) has the design rules, and
 [PLACEMENT.md](PLACEMENT.md) says where each part of an agent can run.
 
 ## Built on tmux, for five agent CLIs
@@ -70,8 +71,8 @@ A new entry needs a named limit before it goes in this table.
 - A remote agent runtime. mule moves commands and files over one connection;
   the agent loop runs wherever its harness runs it.
 - Agent-to-agent chat. mu coordinates through a task graph and a log.
-- A single merged binary. The tools stay separate. Mural reads from mu and
-  murmur through their SDKs; see the [composition contracts](ARCHITECTURE.md#composition-contracts).
+- A single merged binary. The tools stay separate. The mural UI reads
+  from mu and murmur through their SDKs; see the [composition contracts](ARCHITECTURE.md#composition-contracts).
 
 ## What the org promises
 

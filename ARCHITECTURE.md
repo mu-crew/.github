@@ -2,8 +2,8 @@
 
 Most tools run on their own. They meet at environment variables, terminal
 protocols (OSC 7501/7577), tmux options, CLI JSON output, and mu's plugin
-protocol (`mu-plugin-mule`). Mural is a client of mu and murmur: it uses their
-SDKs to read state and calls their CLIs to act on it.
+protocol (`mu-plugin-mule`). The mural UI reads mu and murmur state through
+their SDKs and calls their CLIs to act on it.
 
 ## The stack, in order
 
@@ -20,30 +20,30 @@ Start with what you need and add pieces as your workflow grows:
    Collects live agent state across tmux/vtmux and Rex panes, local and remote,
    and gives you `murmur dash`, `murmur sidepanel`, status-bar counts, and
    cross-machine `murmur jump`.
-3. **Mural (preview): review crew work in a browser.** A localhost UI for
-   mu tasks and murmur agent state. Open a Goal to see its blockers and
-   linked threads, fork a pi conversation, ask delegates for advice in a wave,
-   or assign dependent subtasks. Record what to keep in Join Review.
-   See [source setup](INSTALL.md#mural-preview).
-4. **[muster](https://github.com/mu-crew/muster) — switch sessions
-   and jump to agents.** One fzf popup for tmux and Rex sessions, project
-   directories, and murmur's agent list — works in both vtmux and Rex.
-5. **[dotfiles](https://github.com/mu-crew/dotfiles) — wire them into your
-   terminal.** Binds `muster`, `murmur dash`, and `sidepanel` into tmux
-   (`prefix`) and Rex (`cmd+b` leader + `cmd+j`), and renders agent glyphs and
-   host colours in tabs, borders, and the status pill.
-6. **[mule](https://github.com/mu-crew/mule) — durable remote SSH jobs and
+3. **[mule](https://github.com/mu-crew/mule) — durable remote SSH jobs and
    remote workspaces.** Start builds, tests, or scripts on a remote host, close
    your laptop, and come back later for the logs and real exit code — no manual
    tmux babysitting, and never holding an SSH session open. Also powers remote
    file ops and `pi --mule host:tree` for a local loop against a remote codebase.
-7. **[muzzle](https://github.com/mu-crew/muzzle) — queue heavy builds and
+4. **[muzzle](https://github.com/mu-crew/muzzle) — queue heavy builds and
    tests.** Per-host admission control so several agents compiling or testing
    on one machine do not thrash it, while interactive commands you run
    yourself go first.
-8. **[museum](https://github.com/mu-crew/museum) — archive and search
+5. **[museum](https://github.com/mu-crew/museum) — archive and search
    sessions.** Copies pi, Claude Code, Codex, and cursor-agent transcripts from
    every machine into one searchable store over plain rsync.
+6. **[muster](https://github.com/mu-crew/muster) — switch sessions
+   and jump to agents.** One fzf popup for tmux and Rex sessions, project
+   directories, and murmur's agent list — works in both vtmux and Rex.
+7. **[mural](https://github.com/mu-crew/mural) — review crew work in a browser.**
+   A localhost UI for mu tasks and murmur agent state. Open a Goal to see its
+   blockers and linked threads, fork a pi conversation, ask delegates for advice
+   in a wave, or assign dependent subtasks. Record what to keep in Join Review.
+   See [how to install mural](INSTALL.md#mural).
+8. **[dotfiles](https://github.com/mu-crew/dotfiles) — wire them into your
+   terminal.** Binds `muster`, `murmur dash`, and `sidepanel` into tmux
+   (`prefix`) and Rex (`cmd+b` leader + `cmd+j`), and renders agent glyphs and
+   host colours in tabs, borders, and the status pill.
 
 ## Composition contracts
 
@@ -63,7 +63,7 @@ Start with what you need and add pieces as your workflow grows:
   `#{session_program_state}` natively for tmux sessions, `rex ls --json` for
   local Rex sessions (when a Rex.app client is connected), and
   `murmur status --json --cached` + `murmur jump` for multi-machine agents.
-- **Browser review (Mural):** reads mu and murmur through their SDKs and
+- **Browser review (mural):** reads mu and murmur through their SDKs and
   reads session transcripts for thread history. Tasks, decisions, and landing
   receipts stay in mu. The web server listens only on loopback.
 - **Rex bridge (`murmur rex-feed`):** murmur reads Rex panes directly (one
