@@ -69,12 +69,11 @@ Coming from tsesh (muster's earlier name)? Replace the plugin line with the one 
 
 ## mural
 
-With Node 22.14–26 and the latest `mu` and `murmur` CLIs from above on
-`PATH`, install [mural](https://github.com/mu-crew/mural) from the release
-tarball, then start it in a normal terminal:
+With Node 22.14–26 and the `mu` and `murmur` CLIs from above on `PATH`,
+install [mural](https://github.com/mu-crew/mural) from npm and start it in a normal terminal:
 
 ```sh
-npm install -g https://github.com/mu-crew/mural/releases/download/v0.5.1/mu-crew-mural-0.5.1.tgz
+npm install -g @mu-crew/mural
 mural
 ```
 

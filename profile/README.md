@@ -44,9 +44,7 @@ On **vanilla tmux 3.8**, which drops both protocols, mu's pi workers, mule, muzz
 npm i -g @mu-crew/mu @mu-crew/murmur @mu-crew/muster @mu-crew/mule @mu-crew/muzzle @mu-crew/museum
 ```
 
-For the optional browser UI, see [the mural install instructions](https://github.com/mu-crew/.github/blob/main/INSTALL.md#mural).
-
-Full `init` commands, `pi install` extensions, `vtmux` options, muster's tmux key bindings, and updates: **[INSTALL.md](https://github.com/mu-crew/.github/blob/main/INSTALL.md)**.
+See **[INSTALL.md](https://github.com/mu-crew/.github/blob/main/INSTALL.md)** for initialization, extensions, terminal setup, updates, and the optional mural browser UI.
 
 ## Docs
 
