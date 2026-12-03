@@ -16,7 +16,7 @@ Each tool works alone; pick what you need.
 | --- | --- |
 | [**mu**](https://github.com/mu-crew/mu) | Plans work across a crew: task DAG, per-agent workspaces, audit log |
 | [**murmur**](https://github.com/mu-crew/murmur) | Shows which agent, on which host and in tmux or Rex, is waiting on you; `murmur jump`, muster or Rex's `cmd+j` takes you there |
-| [**mule**](https://github.com/mu-crew/mule) | Runs remote builds, file edits, and your agent's tools over one SSH connection it never holds |
+| [**mule**](https://github.com/mu-crew/mule) | Durable remote SSH jobs that survive closing your laptop — plus remote file edits and your agent's tools over one SSH connection it never holds |
 | [**muzzle**](https://github.com/mu-crew/muzzle) | Queues heavy commands from all your agents on each machine, sized from what they actually used |
 | [**museum**](https://github.com/mu-crew/museum) | Backs up your agents' sessions from every machine to one store your agents can search |
 | [**muster**](https://github.com/mu-crew/muster) | One popup picker for tmux and Rex sessions and the agents in them, on every host |

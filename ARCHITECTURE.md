@@ -27,10 +27,11 @@ Start with what you need and add pieces as your workflow grows:
    terminal.** Binds `muster`, `murmur dash`, and `sidepanel` into tmux
    (`prefix`) and Rex (`cmd+b` leader + `cmd+j`), and renders agent glyphs and
    host colours in tabs, borders, and the status pill.
-5. **[mule](https://github.com/mu-crew/mule) — remote workspaces and durable
-   remote jobs.** Runs remote commands, file edits, and long-lived jobs over a
-   single user-opened SSH master connection (including `pi --mule host:tree`
-   for a local loop against a remote codebase).
+5. **[mule](https://github.com/mu-crew/mule) — durable remote SSH jobs and
+   remote workspaces.** Start builds, tests, or scripts on a remote host, close
+   your laptop, and come back later for the logs and real exit code — no manual
+   tmux babysitting, and never holding an SSH session open. Also powers remote
+   file ops and `pi --mule host:tree` for a local loop against a remote codebase.
 6. **[muzzle](https://github.com/mu-crew/muzzle) — queue heavy builds and
    tests.** Per-host admission control so several agents compiling or testing
    on one machine do not thrash it, while interactive commands you run
