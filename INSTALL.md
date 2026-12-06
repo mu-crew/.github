@@ -15,7 +15,9 @@ set -s vtmux-program-resume on
 
 ## CLI tools
 
-Install the CLI tools you want (each works alone):
+Install the CLI tools you want (each works alone) via npm or Nix:
+
+**npm:**
 
 ```sh
 npm i -g \
@@ -25,6 +27,17 @@ npm i -g \
   @mu-crew/mule \
   @mu-crew/muzzle \
   @mu-crew/museum
+```
+
+**Nix (flakes):** `mu`, `murmur`, `mule`, `muzzle`, and `mural` each expose a default package and `overlays.default`:
+
+```sh
+nix profile add \
+  github:mu-crew/mu \
+  github:mu-crew/murmur \
+  github:mu-crew/mule \
+  github:mu-crew/muzzle \
+  github:mu-crew/mural
 ```
 
 Initialize each tool you installed:
@@ -70,10 +83,11 @@ Coming from tsesh (muster's earlier name)? Replace the plugin line with the one 
 ## mural
 
 With Node 22.14–26 and the `mu` and `murmur` CLIs from above on `PATH`,
-install [mural](https://github.com/mu-crew/mural) from npm and start it in a normal terminal:
+install [mural](https://github.com/mu-crew/mural) from npm (or Nix via `github:mu-crew/mural`) and start it in a normal terminal:
 
 ```sh
 npm install -g @mu-crew/mural
+# or: nix profile add github:mu-crew/mural
 mural
 ```
 
@@ -84,6 +98,7 @@ and [Goal workflow](https://github.com/mu-crew/mural/blob/main/docs/goal-workflo
 
 ```sh
 npm update -g @mu-crew/mu @mu-crew/murmur @mu-crew/muster @mu-crew/mule @mu-crew/muzzle @mu-crew/museum
+# or with Nix: nix profile upgrade --all
 # rerun the inits you use, then:
 pi update --extensions
 ```
