@@ -29,14 +29,16 @@ npm i -g \
   @mu-crew/museum
 ```
 
-**Nix (flakes):** `mu`, `murmur`, `mule`, `muzzle`, and `mural` each expose a default package and `overlays.default`:
+**Nix (flakes):** every CLI repo exposes a default package and `overlays.default`:
 
 ```sh
 nix profile add \
   github:mu-crew/mu \
   github:mu-crew/murmur \
+  github:mu-crew/muster \
   github:mu-crew/mule \
   github:mu-crew/muzzle \
+  github:mu-crew/museum \
   github:mu-crew/mural
 ```
 
