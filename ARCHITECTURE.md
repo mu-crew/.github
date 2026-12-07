@@ -30,7 +30,7 @@ Start with what you need and add pieces as your workflow grows:
    on one machine do not thrash it, while interactive commands you run
    yourself go first.
 5. **[museum](https://github.com/mu-crew/museum) — archive and search
-   sessions.** Copies pi, Claude Code, Codex, and cursor-agent transcripts from
+   sessions.** Copies pi, Claude Code, Codex, and Grok transcripts from
    every machine into one searchable store over plain rsync.
 6. **[muster](https://github.com/mu-crew/muster) — switch sessions
    and jump to agents.** One fzf popup for tmux and Rex sessions, project
@@ -50,8 +50,8 @@ Start with what you need and add pieces as your workflow grows:
 - **Crew identity:** mu sets `@mu_agent`, `@mu_workstream`, and `@mu_role`
   pane options (plus `MU_*` env vars) on every pane it spawns. murmur reads
   those pane options in its `list-panes` pass and marks them as crew.
-- **Agent state (OSC 7501 + 7577):** pi, Claude Code, and Codex emit OSC 7501
-  natively (Cursor via a thin TTY bridge); vtmux (`>= 3.8-rc3`) and Rex keep
+- **Agent state (OSC 7501 + 7577):** pi, Claude Code, Codex, and Grok emit OSC 7501
+  natively (Grok's OSC 7577 via a thin TTY bridge); vtmux (`>= 3.8-rc3`) and Rex keep
   per-pane state and resume records. mu reads `#{pane_program_*}` directly via
   `paneStatus()` (pi also keeps `MU_CTL_SOCK` for exact turn counts, abort,
   and steering), and murmur 3 reads local panes in a single pass with no pi

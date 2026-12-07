@@ -53,7 +53,7 @@ mule init                        # seeds config and registers mule's plugin with
 ```
 
 Each `init` writes entries for every harness set up on the machine (Claude
-Code, Codex, Cursor, Muse Code) and touches only its own. `museum init` takes
+Code, Codex, Grok, Muse Code) and touches only its own. `museum init` takes
 the store (`host:/path`, or a local `/path`).
 
 ## pi extensions

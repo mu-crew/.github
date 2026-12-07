@@ -61,7 +61,7 @@ means **remote loop**, even when mule provides the lease.
 
 | Placement | Transport | Harnesses | Multiplexer (your pane) |
 | --- | --- | --- | --- |
-| local | — | all five (pi, claude, codex, cursor-agent, muse) | tmux, Rex |
+| local | — | all five (pi, claude, codex, grok, muse) | tmux, Rex |
 | remote workspace | mule | pi only (today) | tmux, Rex |
 | remote loop | session | pi; the other four on tmux via remote hook events, on Rex polled (no hook receipt or hook-based close) | tmux, Rex |
 | remote loop | lease (lease template or mule plugin lease) | pi only (no stdin forwarding) | tmux |

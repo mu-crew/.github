@@ -18,8 +18,8 @@ sequences), pi workers in mu, mule, muzzle, and museum still work; use `murmur`
 2.x (`release/2.x`) if you need local state on stock tmux. We build nothing tmux
 already does: panes, sessions, attach, detach.
 
-**Five agent CLIs are first-class.** Claude Code, Codex, Cursor's CLI
-(cursor-agent), Muse Code and [pi](https://github.com/earendil-works/pi). One
+**Five agent CLIs are first-class.** Claude Code, Codex, Grok (`grok`),
+Muse Code and [pi](https://github.com/earendil-works/pi). One
 crew can mix them: an orchestrator of any of the five runs workers of any of
 the five, locally and on remote hosts, within the limits in the table below. Each harness's own hooks report its
 state, and each tool's `init` writes its hook entries and touches only the
@@ -45,18 +45,18 @@ today, and each has a limit we state instead of hiding.
 | Beyond, or short of, the five on tmux | Where | Limit |
 | --- | --- | --- |
 | Rex | mu spawns crews into Rex sessions and murmur 3.x reads local Rex panes directly via OSC 7501 | Attach switches Rex.app and needs its Remote Control setting. Remote Rex panes are listed and jumpable in murmur via `murmur peer add|set --rex-host <label>`. A non-pi CLI that reports no OSC 7501 status reads `unknown`. Remote non-pi workers are polled, with no hook receipt or hook-based close; mu refuses a remote loop over a lease or a plugin job on Rex before any effect, so they are unsupported, not merely unsmoked; a Rex session template runs. |
-| Claude Code, Codex, Cursor, Muse Code | mu pastes into their panes and reads their hook events | No mid-turn steering and no write fence: a send is confirmed by the turn count, never exactly, and never resent. A long tool call looks like a hung one. After you approve a permission in the pane, it reads `blocked` until the next event. |
+| Claude Code, Codex, Grok, Muse Code | mu pastes into their panes and reads their hook events | No mid-turn steering and no write fence: a send is confirmed by the turn count, never exactly, and never resent. A long tool call looks like a hung one. After you approve a permission in the pane, it reads `blocked` until the next event. |
 | Claude Code | mu interrupts with Escape | Claude reports no interrupt: it reads `idle?` until its next event. |
-| Remote Claude Code, Codex, Cursor, Muse Code | mu reads the host's hook events on demand, on tmux only | A send is confirmed on the next read, not as it lands. On Rex they are polled with no hook events. |
+| Remote Claude Code, Codex, Grok, Muse Code | mu reads the host's hook events on demand, on tmux only | A send is confirmed on the next read, not as it lands. On Rex they are polled with no hook events. |
 | Remote loop over a lease (a job outliving its connection) | mu runs a pi worker through a carrier | pi only: a non-pi worker has no input path on a lease. One managed backend per workstream, and the guard is advisory: two first spawns can race. |
 | Remote workspace | `mu agent spawn --mule` runs pi locally on a remote worktree (mu 5.4.0; needs mule 0.7.0 or later) | pi only (mule's pi extension); claude and codex there are on mu's ROADMAP. The local pane runs on tmux or Rex. |
 | ssh `pane` plugin kind | the example plugin runs a pane over plain ssh | An example, not the supported path: one connection per pane, and stop covers only the recorded process group. |
 | Checks on the four | Their own subagents, recorded with `mu task check` and `mu task verdict` | `mu_delegate` children need pi. |
-| Cursor | murmur, mu, museum | No native OSC 7501/7577 yet (uses dotfiles' `cursor/osc7501` hook bridge) and no permission-wait hook, so a waiting dialog does not report `blocked`. museum backs up its `agent-transcripts` JSONL, not the live SQLite chats under `~/.cursor/chats/`. |
+| Grok | murmur, mu, museum | Native OSC 7501 (set `[ui.notifications] program_status = "on"` in `~/.grok/config.toml` for remote/plain tmux); OSC 7577 resume bridged via `dotfiles/grok/osc7577`. `Stop` continuations are capped at 8 per turn; interrupt key is `C-c`. |
 | Muse Code | mu, murmur | Its Stop hook cannot hand the model a reason, so it keeps driving by mu's skill rule, not by mu's Stop hook. |
 | Any agent command | mu `--cli <key>` launches `$MU_<KEY>_COMMAND` | Outside the five, mu cannot send to it on tmux, and its state is attention only |
 | Any command | mule runs whatever you give it | TUI jobs need tmux on the remote host and an operator-opened master connection. mule's plugin serves `exec` and the `lease` job kind. |
-| Claude Code, Codex, Cursor, Muse Code | muzzle rewrites their shell calls in place through a `PreToolUse` / `preToolUse` hook | The harness's own tool timeout still counts the wait; Claude gets `allow` only when a rule matches at the command word |
+| Claude Code, Codex, Grok, Muse Code | muzzle rewrites their shell calls in place through a `PreToolUse` hook | The harness's own tool timeout still counts the wait; Claude gets `allow` only when a rule matches at the command word |
 | opencode | muzzle: an example opencode plugin | Untested |
 | Containers (distrobox, podman exec) | muzzle admits and queues container gates | Admission only: no memory cap or CPU figures inside the container |
 | macOS | muzzle runs there | Advisory: no memory cap or CPU weight (no systemd scope) |
