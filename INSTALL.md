@@ -58,15 +58,27 @@ the store (`host:/path`, or a local `/path`).
 
 ## pi extensions
 
-If you use [pi](https://github.com/earendil-works/pi), install the matching
-extensions:
+If you use [pi](https://github.com/earendil-works/pi):
 
-```sh
-pi install npm:@mu-crew/mu       # mu's control socket, delegate tool, skill and recipes
-pi install npm:@mu-crew/mule     # remote workspace tools (`pi --mule host:tree`)
-pi install npm:@mu-crew/muzzle   # queues heavy shell calls and skill
-pi install npm:@mu-crew/museum   # session backup and search skill
-```
+- **npm:**
+
+  ```sh
+  pi install npm:@mu-crew/mu       # mu's control socket, delegate tool, skill and recipes
+  pi install npm:@mu-crew/mule     # remote workspace tools (`pi --mule host:tree`)
+  pi install npm:@mu-crew/muzzle   # queues heavy shell calls and skill
+  pi install npm:@mu-crew/museum   # session backup and search skill
+  ```
+
+- **Nix (offline, no npm):** each flake exposes `$out/share/pi/<tool>`. On NixOS or nix-darwin, add `environment.pathsToLink = [ "/share/pi" ];` (`nix profile` and Home Manager link `share/` automatically). Register each stable path once:
+
+  ```sh
+  # Use /run/current-system/sw/share/pi on NixOS/nix-darwin, or ~/.nix-profile/share/pi
+  for tool in mu mule muzzle museum; do
+    pi install /run/current-system/sw/share/pi/$tool
+  done
+  ```
+
+  Future Nix upgrades update those symlinks atomically — no `pi update` needed.
 
 ## muster (session and agent picker)
 
@@ -100,7 +112,9 @@ and [Goal workflow](https://github.com/mu-crew/mural/blob/main/docs/goal-workflo
 
 ```sh
 npm update -g @mu-crew/mu @mu-crew/murmur @mu-crew/muster @mu-crew/mule @mu-crew/muzzle @mu-crew/museum
-# or with Nix: nix profile upgrade --all
-# rerun the inits you use, then:
-pi update --extensions
+# or with Nix: nix profile upgrade --all / nixos-rebuild switch
+# then rerun inits (or run dotfiles' `scripts/crew-init`):
+~/.local/share/mu-crew-dotfiles/scripts/crew-init
 ```
+
+On NixOS, you can trigger `crew-init` automatically on every `nixos-rebuild switch` via a user systemd service with `restartTriggers = [ pkgs.mu pkgs.murmur pkgs.mule pkgs.muzzle pkgs.museum ]`.
