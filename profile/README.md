@@ -25,9 +25,13 @@ Start with mu for orchestration, murmur for agent status, and mule for remote wo
 
 ## Where agents run
 
-Every agent has four places: its **loop** (harness, credentials, control socket), **workspace**, **shell**, and **DB** (`mu.db`, always local). Each agent's placement is **local**, **remote workspace** (loop here, workspace and shell on a host: `--mule`), or **remote loop** (loop, workspace and shell on a host: `--host`, over a session, a lease or another plugin job). The DB and your pane stay here.
+`mu` manages every agent from this machine — each gets a local pane in your multiplexer, while its **loop** (harness and credentials) and **code/shell** run where they fit:
 
-See **[PLACEMENT.md](https://github.com/mu-crew/.github/blob/main/PLACEMENT.md)** for the axes, picking by need, the support matrix, and limits.
+- **Local** (`mu agent spawn`): loop and code/shell run here.
+- **Remote workspace** (`--mule <host>`): loop runs here; file edits and shell commands run on `<host>`.
+- **Remote loop** (`--host <host>`): loop and code/shell run on `<host>`; your local pane attaches over SSH, a durable lease, or a plugin job.
+
+See **[PLACEMENT.md](https://github.com/mu-crew/.github/blob/main/PLACEMENT.md)** for how to pick, transports, the support matrix, and limits.
 
 ## Two first-class terminals: vtmux and Rex
 
@@ -50,7 +54,7 @@ See **[INSTALL.md](https://github.com/mu-crew/.github/blob/main/INSTALL.md)** fo
 
 | Doc | Covers |
 | --- | --- |
-| [**PLACEMENT.md**](https://github.com/mu-crew/.github/blob/main/PLACEMENT.md) | The four places, the three axes, support matrix, and limits |
+| [**PLACEMENT.md**](https://github.com/mu-crew/.github/blob/main/PLACEMENT.md) | Local, remote workspace, and remote loop: how to pick, transports, support matrix, and limits |
 | [**ARCHITECTURE.md**](https://github.com/mu-crew/.github/blob/main/ARCHITECTURE.md) | Which tools to adopt and how they read state and act on it |
 | [**STANCE.md**](https://github.com/mu-crew/.github/blob/main/STANCE.md) | What we promise, harness/multiplexer limits, and what we do not build |
 | [**ZEN.md**](https://github.com/mu-crew/.github/blob/main/ZEN.md) | Design rules |

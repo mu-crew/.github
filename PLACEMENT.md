@@ -7,19 +7,21 @@ has the full CLI reference. [STANCE.md](STANCE.md) lists the limits;
 
 ## Three ways to run an agent
 
-Every agent has a **loop** (the harness process, its model calls and
-credentials), a **workspace** (the files it edits), and a **shell** (where
-`bash`, `git`, and builds run). Your **pane** and `mu.db` always stay on this
-machine; placement is just which of those three parts run on a remote host.
+`mu` itself (its task DB and your crew's multiplexer session) always runs on
+this machine, and every agent gets a local pane in tmux or Rex so you can
+watch and steer it. Placement only decides where two things run:
 
-| Placement | What runs here | What runs on the host | Command |
-| --- | --- | --- | --- |
-| **Local** | loop, workspace, shell | — | `mu agent spawn` |
-| **Remote workspace** | loop (your UI, extensions, credentials) | workspace, shell | `mu agent spawn --mule <host>` (or `pi --mule host:tree`) |
-| **Remote loop** | pane + `mu.db` only | loop, workspace, shell | `mu agent spawn --host <host>` |
+- **Agent loop:** the harness process, model calls, extensions, and credentials.
+- **Code & shell:** the files the agent edits and where `bash`, `git`, and builds run.
+
+| Placement | Agent loop | Code & shell | What runs in your local pane | Command |
+| --- | --- | --- | --- | --- |
+| **Local** | here | here | the agent directly | `mu agent spawn` |
+| **Remote workspace** | here | remote host | the agent locally (file and shell tools go over mule) | `mu agent spawn --mule <host>` (or `pi --mule host:tree`) |
+| **Remote loop** | remote host | remote host | an attachment to the remote agent (SSH, lease, or plugin view) | `mu agent spawn --host <host>` |
 
 Placement is per agent: one crew can mix local, remote-workspace, and
-remote-loop agents, as long as all of its panes live on one multiplexer
+remote-loop agents, as long as all of its local panes live on one multiplexer
 (all tmux or all Rex).
 
 A **remote command** (`mu host exec <host> -- cmd`) is not a placement — it
@@ -42,8 +44,9 @@ runs one command on the host with no agent and no pane.
 
 ## Remote loop transports
 
-Only **remote loop** has a choice of transport (how your pane connects to the
-remote loop) and host origin (your own host vs a provider-provisioned host):
+Only **remote loop** has a choice of transport (how your local pane attaches
+to the remote agent) and host origin (your own host vs a provider-provisioned
+host):
 
 - **Session:** a stored SSH template attached to its tty. Simple, works in
   tmux and Rex, but dies if the link drops.
